@@ -3,7 +3,7 @@
 CREATE TABLE layoffs3  AS SELECT * FROM layoffs2;
 ALTER TABLE layoffs3 ADD COLUMN cleaning_id INT AUTO_INCREMENT PRIMARY KEY FIRST;
 CREATE TABLE layoffs4 AS 
-    SELECT *,ROW_NUMBER() OVER(PARTITION BY (company,location,industry,total_laid_off,percentage_laid_off,`date`,stage,country,funds_raised_millions)) AS row_num
+    SELECT *,ROW_NUMBER() OVER(PARTITION BY company,location,industry,total_laid_off,percentage_laid_off,`date`,stage,country,funds_raised_millions) AS row_num
     FROM layoffs3;
 DELETE FROM layoffs3 WHERE row_num > 1;
 SELECT * FROM layoffs3;
